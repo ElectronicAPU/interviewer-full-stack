@@ -37,7 +37,7 @@ export default function ThemeToggle() {
 
   return (
     <>
-      <div className="fixed right-4 top-4">
+      <div className="fixed z-50 right-4 top-4">
         <div className="flex gap-2 bg-sub-card py-1 px-1 rounded-lg">
           {THEMES.map((theme) => (
             <button

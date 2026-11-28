@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation";
 
-export function ChatSlug() {
+export default function ChatSlug() {
   const { id } = useParams<{ id: string }>();
 
   return (
