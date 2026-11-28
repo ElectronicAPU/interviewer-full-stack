@@ -1,26 +1,272 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Theme switching: next-themes adds `light`, `dark` or `dim` to <html>.
+   `dim` is a dark theme too, so `dark:` utilities apply to both. */
+@custom-variant dark (&:is(.dark *, .dim *));
+@custom-variant dim (&:is(.dim *));
 
 @theme inline {
+  /* Fonts come from next/font in app/layout.tsx */
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-price: var(--chart-price);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Project tokens from the old palette */
+  --color-sub-card: var(--sub-card);
+  --color-pre-bg: var(--pre-bg);
+
+  /* Lime brand fill for full-bleed blocks (hero); same in every theme */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+
+  /* Dark contrast band (landing "Build" section); stays dark in every theme */
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+
+  /* Status: Active / Inactive / Terminated */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- Palette ----------
+   White #FFFFFF  (light-mode surfaces)
+   Bone  #D6D2CB  (dark-mode text, light-mode secondary details)
+   Ink   #080808  (dark surfaces / light-mode text)
+   Lime  #D9FF36  (accent: buttons, active items, hover)
+   Lime is too light to read as text on white, so it is only used as a fill
+   with ink text on top, never as text colour in light mode. */
+
+/* ---------- Light ---------- */
+:root {
+  --radius: 0.625rem;
+
+  --background: #ffffff;
+  --foreground: #080808;
+  --card: #ffffff;
+  --card-foreground: #080808;
+  --popover: #ffffff;
+  --popover-foreground: #080808;
+
+  --primary: #d9ff36;
+  --primary-foreground: #080808;
+  --brand: #d9ff36;
+  --brand-foreground: #080808;
+  --ink: #080808;
+  --ink-foreground: #d6d2cb;
+  --secondary: #f4f4f4;
+  --secondary-foreground: #080808;
+  --muted: #f4f4f4;
+  --muted-foreground: #5c5c5c;
+  --accent: #d9ff36;              /* hover/selected background */
+  --accent-foreground: #080808;
+  --destructive: #b91c1c;
+  --success: #15803d;
+  --warning: #b45309;
+
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #080808;                /* lime ring would vanish on white */
+
+  --sub-card: #f5f5f5;
+  --pre-bg: #fafafa;
+
+  --chart-1: #080808;
+  --chart-2: #5c5c5c;
+  --chart-3: #15803d;
+  --chart-4: #b45309;
+  --chart-5: #a3a3a3;
+  /* Lime is invisible on white, so light mode uses a deeper lime */
+  --chart-price: #6b8a00;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #080808;
+  --sidebar-primary: #d9ff36;
+  --sidebar-primary-foreground: #080808;
+  --sidebar-accent: #d9ff36;
+  --sidebar-accent-foreground: #080808;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #080808;
+}
+
+/* ---------- Dark ---------- */
+.dark {
+  color-scheme: dark;
+
+  --background: #080808;
+  --foreground: #d6d2cb;
+  --card: #111111;
+  --card-foreground: #d6d2cb;
+  --popover: #111111;
+  --popover-foreground: #d6d2cb;
+
+  --primary: #d9ff36;
+  --primary-foreground: #080808;
+  --brand: #d9ff36;
+  --brand-foreground: #080808;
+  --ink: #111111;
+  --ink-foreground: #d6d2cb;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #d6d2cb;
+  --muted: #1a1a1a;
+  --muted-foreground: #8f8b85;
+  --accent: #d9ff36;              /* hover/selected background, same as light */
+  --accent-foreground: #080808;
+  --destructive: #f87171;
+  --success: #4ade80;
+  --warning: #fbbf24;
+
+  --border: #222222;
+  --input: #222222;
+  --ring: #d9ff36;
+
+  --sub-card: #161616;
+  --pre-bg: #141414;
+
+  --chart-1: #d9ff36;
+  --chart-2: #d6d2cb;
+  --chart-3: #4ade80;
+  --chart-4: #fbbf24;
+  --chart-5: #8f8b85;
+  --chart-price: #d9ff36;
+
+  --sidebar: #0e0e0e;
+  --sidebar-foreground: #d6d2cb;
+  --sidebar-primary: #d9ff36;
+  --sidebar-primary-foreground: #080808;
+  --sidebar-accent: #d9ff36;
+  --sidebar-accent-foreground: #080808;
+  --sidebar-border: #222222;
+  --sidebar-ring: #d9ff36;
+}
+
+/* ---------- Dim (softer dark) ---------- */
+.dim {
+  color-scheme: dark;
+
+  --background: #1a1917;
+  --foreground: #d6d2cb;
+  --card: #23221f;
+  --card-foreground: #d6d2cb;
+  --popover: #23221f;
+  --popover-foreground: #d6d2cb;
+
+  --primary: #d9ff36;
+  --primary-foreground: #080808;
+  --brand: #d9ff36;
+  --brand-foreground: #080808;
+  --ink: #080808;
+  --ink-foreground: #d6d2cb;
+  --secondary: #2c2a27;
+  --secondary-foreground: #d6d2cb;
+  --muted: #2c2a27;
+  --muted-foreground: #9a958e;
+  --accent: #d9ff36;              /* hover/selected background, same as light */
+  --accent-foreground: #080808;
+  --destructive: #f87171;
+  --success: #4ade80;
+  --warning: #fbbf24;
+
+  --border: #34322e;
+  --input: #34322e;
+  --ring: #d9ff36;
+
+  --sub-card: #2a2825;
+  --pre-bg: #201f1c;
+
+  --chart-1: #d9ff36;
+  --chart-2: #d6d2cb;
+  --chart-3: #4ade80;
+  --chart-4: #fbbf24;
+  --chart-5: #9a958e;
+  --chart-price: #d9ff36;
+
+  --sidebar: #1f1e1b;
+  --sidebar-foreground: #d6d2cb;
+  --sidebar-primary: #d9ff36;
+  --sidebar-primary-foreground: #080808;
+  --sidebar-accent: #d9ff36;
+  --sidebar-accent-foreground: #080808;
+  --sidebar-border: #34322e;
+  --sidebar-ring: #d9ff36;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button,
+  a,
+  [role="button"],
+  [type="button"],
+  [type="submit"],
+  [type="reset"] {
+    cursor: pointer;
+  }
+  /* shadcn components already dim disabled states, so only change the cursor */
+  button:disabled,
+  [type="button"]:disabled,
+  [type="submit"]:disabled {
+    cursor: not-allowed;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+/* ---------- Utilities ---------- */
+
+/* Scrollable content with the scrollbar itself hidden */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
