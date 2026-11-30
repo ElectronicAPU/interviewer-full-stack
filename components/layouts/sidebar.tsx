@@ -13,6 +13,7 @@ import { siteConfig } from "@/config/site";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "../shared/logo";
+import AuthProfile from "../shared/auth-profile";
 
 export default function Sidebar() {
   const toggleSidebar = useUIStore((state) => state.toggleSidebar);
@@ -93,7 +94,9 @@ export default function Sidebar() {
                         aria-current={active ? "page" : undefined}
                         className={cn(
                           "flex items-center gap-2.5 rounded-lg text-sm transition-colors",
-                          collapsed ? "size-10 justify-center mx-auto" : "h-9 px-2",
+                          collapsed
+                            ? "size-10 justify-center mx-auto"
+                            : "h-9 px-2",
                           active
                             ? "bg-accent font-medium text-accent-foreground"
                             : "text-muted-foreground hover:bg-sub-card hover:text-foreground",
@@ -113,31 +116,7 @@ export default function Sidebar() {
         )}
       </nav>
 
-      {/* Footer: profile (placeholder until auth is wired up) */}
-      <button
-        type="button"
-        className={cn(
-          "mt-3 flex items-center gap-3 rounded-xl border border-sidebar-border p-2 text-left transition-colors hover:bg-sub-card",
-          collapsed && "justify-center border-transparent",
-        )}
-      >
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sub-card text-xs font-semibold">
-          G
-        </span>
-        {!collapsed && (
-          <>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium">
-                Guest
-              </span>
-              <span className="block truncate text-xs text-muted-foreground">
-                Free plan
-              </span>
-            </span>
-            <ChevronsUpDown className="size-4 text-muted-foreground" />
-          </>
-        )}
-      </button>
+      <AuthProfile />
     </aside>
   );
 }

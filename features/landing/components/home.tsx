@@ -1,5 +1,6 @@
 import { ArrowUpRight, FileText, MessagesSquare, Sparkles } from "lucide-react";
 import ChatInput from "@/features/chat/components/chat-input";
+// import { getIsAuth } from "@/helpers/get-auth";
 
 const SUGGESTIONS = [
   "Frontend developer",
@@ -27,6 +28,9 @@ const STEPS = [
 ];
 
 export default function Landing() {
+  // const isAuth = getIsAuth()
+
+
   return (
     <section className="relative isolate flex min-h-full flex-col items-center justify-center overflow-hidden rounded-2xl px-4 py-16">
       <div

@@ -1,5 +1,6 @@
 import { ThemeProvider } from "next-themes";
 import { QueryProvider } from "./query-provider";
+import AuthInit from "./auth-init";
 
 export function Provider({ children }: { children: React.ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
         disableTransitionOnChange={false}
       >
         <QueryProvider>{children}</QueryProvider>
+        <AuthInit />
       </ThemeProvider>
     </>
   );
