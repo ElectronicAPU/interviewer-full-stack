@@ -1,0 +1,11 @@
+import { drizzle } from "drizzle-orm/node-postgres";
+import { env } from "../config/env";
+import * as schema from "./schema/index.js";
+
+export const db = drizzle({
+  connection: {
+    connectionString: env.DATABASE_URL,
+    options: "-c Timezone=UTC",
+  },
+  schema: schema,
+});
