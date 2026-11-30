@@ -10,7 +10,7 @@ export default function MainLayout({
 }) {
   return (
     <>
-      <div className="flex p-4 min-h-screen h-full w-full">
+      <div className="flex gap-4 p-4 min-h-screen h-full w-full">
         <Suspense fallback={<div className="w-72" />}>
           <Sidebar />
         </Suspense>
