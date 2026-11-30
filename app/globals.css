@@ -69,15 +69,6 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ---------- Palette ----------
-   White #FFFFFF  (light-mode surfaces)
-   Bone  #D6D2CB  (dark-mode text, light-mode secondary details)
-   Ink   #080808  (dark surfaces / light-mode text)
-   Lime  #D9FF36  (accent: buttons, active items, hover)
-   Lime is too light to read as text on white, so it is only used as a fill
-   with ink text on top, never as text colour in light mode. */
-
-/* ---------- Light ---------- */
 :root {
   --radius: 0.625rem;
 

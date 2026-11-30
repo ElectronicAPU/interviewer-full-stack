@@ -1,7 +1,7 @@
-import React from 'react'
+import SignInForm from "@/features/auth/components/sign-in-form";
+
+export const metadata = { title: "Sign in" };
 
 export default function SignInPage() {
-  return (
-    <div>SignInPage</div>
-  )
+  return <SignInForm />;
 }
