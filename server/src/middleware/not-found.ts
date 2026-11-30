@@ -1,5 +1,6 @@
-import type { Request, Response, NextFunction } from "express";
+import type { Request, Response } from "express";
+import { fail, sendResult } from "../utils/sendResult";
 
-export function notFound(req: Request, res: Response, next: NextFunction) {
-  res.status(400).json({ error: "API route not found." });
+export function notFound(req: Request, res: Response) {
+  sendResult(res, fail(404, "API route not found."));
 }

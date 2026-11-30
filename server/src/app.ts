@@ -10,7 +10,7 @@ const app = express();
 app.use(cors);
 app.use(express.json());
 app.use(requestTimestamp);
-app.use(routes);
+app.use("/api/v1", routes);
 app.use(notFound);
 app.use(errorHandler);
 

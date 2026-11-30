@@ -1,6 +1,3 @@
-export type ResultTypes = {
-  ok: boolean;
-  data: unknown;
-  status: number;
-  error: string;
-};
+export type ResultTypes<T = unknown> =
+  | { ok: true; status: number; data: T }
+  | { ok: false; status: number; error: string };
