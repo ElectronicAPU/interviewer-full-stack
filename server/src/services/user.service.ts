@@ -39,6 +39,11 @@ export async function getUserByEmail(email: string) {
   return user;
 }
 
+export async function getUserById(id: number) {
+  const [user] = await db.select().from(users).where(eq(users.id, id)).limit(1)
+  return user;
+}
+
 export async function verifyPassword(password: string, hash: string): Promise<boolean> { 
   const isMatch = await comparePassword(password, hash);
   return isMatch;
