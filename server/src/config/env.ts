@@ -15,4 +15,5 @@ export const env = {
   WEB_ORIGIN: process.env.WEB_ORIGIN || "http://localhost:3000",
   PORT: process.env.PORT || "4000",
   JWT_SECRET: requireEnv("JWT_SECRET"),
+  NODE_ENV: process.env.NODE_ENV || "development",
 };

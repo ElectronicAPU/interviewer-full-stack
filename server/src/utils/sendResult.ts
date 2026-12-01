@@ -17,7 +17,7 @@ export function sendResult<T>(res: Response, result: ResultTypes<T>) {
   });
 }
 
-export function fail(status: number, error: string): ResultTypes {
+export function fail(status: number, error: string): ResultTypes<never> {
   return { ok: false, status: status, error: error };
 }
 
