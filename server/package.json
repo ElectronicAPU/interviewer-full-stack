@@ -7,6 +7,7 @@
     "dev": "tsx watch --env-file=../.env src/index.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:drop": "drizzle-kit drop",
     "db:push": "drizzle-kit push",
     "typecheck": "tsc --noEmit"
   },
@@ -15,6 +16,8 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@aws-sdk/s3-request-presigner": "^3.1184.0",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
@@ -23,6 +26,8 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "multer-s3": "^3.0.1",
     "node-cron": "^4.6.0",
     "ollama": "^0.6.4",
     "pg": "^8.23.1"
@@ -31,6 +36,8 @@
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/multer-s3": "^3.0.3",
     "@types/node": "^26.6.10",
     "@types/node-cron": "^3.0.11",
     "@types/pg": "^8.23.1",

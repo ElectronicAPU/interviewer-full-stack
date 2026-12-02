@@ -11,7 +11,7 @@ export async function comparePassword(password: string, hash: string): Promise<b
     return bcrypt.compare(password, hash)
 }
 
-export function createAuthToken(userId: number) {
+export function createAuthToken(userId: string) {
   return jwt.sign({ sub: String(userId) }, env.JWT_SECRET, {
     expiresIn: `${authConfig.tokenDays}d`,
   });
@@ -20,7 +20,7 @@ export function createAuthToken(userId: number) {
 export function verifyAuthToken(token: string) {
   try {
     const payload = jwt.verify(token, env.JWT_SECRET)
-    return typeof payload === "object" && payload.sub ?  Number(payload.sub): null
+    return typeof payload === "object" && payload.sub ? payload.sub : null
   } catch {
     return null;
   }

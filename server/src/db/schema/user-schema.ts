@@ -2,22 +2,15 @@ import {
   integer,
   pgEnum,
   pgTable,
-  timestamp,
+  uuid,
   varchar,
 } from "drizzle-orm/pg-core";
-
-const timestamps = {
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt")
-    .defaultNow()
-    .$onUpdate(() => new Date())
-    .notNull(),
-};
+import { timestamps } from "./timestamps.js";
 
 export const roleEnum = pgEnum("role", ["user", "admin"]);
 
 export const users = pgTable("users", {
-  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  id: uuid("id").primaryKey().defaultRandom(),
   name: varchar("name", { length: 100 }).notNull(),
   email: varchar("email").notNull().unique(),
   password: varchar("password").notNull(),

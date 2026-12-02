@@ -39,7 +39,7 @@ export async function getUserByEmail(email: string) {
   return user;
 }
 
-export async function getUserById(id: number) {
+export async function getUserById(id: string) {
   const [user] = await db.select().from(users).where(eq(users.id, id)).limit(1)
   return user;
 }
