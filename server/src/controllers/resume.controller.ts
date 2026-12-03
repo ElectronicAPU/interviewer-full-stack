@@ -1,0 +1,12 @@
+import type { Request, Response } from "express";
+import * as resumeService from "../services/resume.service.js";
+import { sendResult } from "../utils/sendResult";
+
+export async function uploadResume(req: Request, res: Response) {
+  const { title, role, resumeId } = req.body;
+
+  return sendResult(
+    res,
+    await resumeService.uploadResume({userId: res.locals.userId, title, role, resumeId}),
+  );
+}

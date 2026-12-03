@@ -1,0 +1,1 @@
+ALTER TABLE "resumes" ADD CONSTRAINT "resumes_resume_id_unique" UNIQUE("resume_id");
