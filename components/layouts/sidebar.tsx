@@ -1,11 +1,11 @@
 "use client";
 import { useUIStore } from "@/store/ui-store";
 import {
-  ChevronsUpDown,
   MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SIDEBAR_ITEMS } from "@/config/sidebar-items";
@@ -17,15 +17,20 @@ import AuthProfile from "../shared/auth-profile";
 
 export default function Sidebar() {
   const toggleSidebar = useUIStore((state) => state.toggleSidebar);
-  const collapsed = useUIStore((state) => state.sidebarOpen);
+  const mobileSidebarOpen = useUIStore((state) => state.mobileSidebarOpen);
+  const closeMobileSidebar = useUIStore((state) => state.closeMobileSidebar);
+  const collapsed = useUIStore((state) => state.sidebarOpen) && !mobileSidebarOpen;
 
   const pathname = usePathname();
 
   return (
     <aside
+      id="app-sidebar"
       className={cn(
-        "sticky top-4 flex h-[calc(100vh-2rem)] shrink-0 flex-col rounded-2xl border border-sidebar-border bg-sidebar p-3 text-sidebar-foreground transition-[width] duration-200",
-        collapsed ? "w-[4.25rem]" : "w-72",
+        "fixed inset-y-2 left-2 z-50 flex w-72 shrink-0 flex-col rounded-2xl border border-sidebar-border bg-sidebar p-3 text-sidebar-foreground transition-transform duration-200",
+        "lg:sticky lg:top-4 lg:bottom-auto lg:left-auto lg:z-auto lg:h-[calc(100vh-2rem)] lg:translate-x-0 lg:transition-[width]",
+        mobileSidebarOpen ? "translate-x-0" : "-translate-x-[110%]",
+        collapsed ? "lg:w-[4.25rem]" : "lg:w-72",
       )}
     >
       <div
@@ -34,7 +39,12 @@ export default function Sidebar() {
           collapsed ? "flex-col" : "justify-between",
         )}
       >
-        <Link href="/" aria-label={siteConfig.name} className="px-1">
+        <Link
+          href="/"
+          onClick={closeMobileSidebar}
+          aria-label={siteConfig.name}
+          className="px-1"
+        >
           {collapsed ? (
             <span className="grid size-9 place-items-center rounded-lg bg-accent text-base font-bold text-accent-foreground">
               {siteConfig.name.charAt(0)}
@@ -48,7 +58,7 @@ export default function Sidebar() {
           onClick={toggleSidebar}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-sub-card hover:text-foreground"
+          className="hidden size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-sub-card hover:text-foreground lg:grid"
         >
           {collapsed ? (
             <PanelLeftOpen className="size-[18px]" />
@@ -56,11 +66,19 @@ export default function Sidebar() {
             <PanelLeftClose className="size-[18px]" />
           )}
         </button>
+        <button
+          type="button"
+          onClick={closeMobileSidebar}
+          aria-label="Close menu"
+          className="grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-sub-card hover:text-foreground lg:hidden"
+        >
+          <X className="size-[18px]" />
+        </button>
       </div>
 
-      {/* Primary action */}
       <Link
         href="/"
+        onClick={closeMobileSidebar}
         title={collapsed ? "New interview" : undefined}
         className={cn(
           "mt-5 flex items-center gap-2 rounded-xl bg-foreground text-sm font-medium text-background transition-opacity hover:opacity-90",
@@ -71,7 +89,6 @@ export default function Sidebar() {
         {!collapsed && "New interview"}
       </Link>
 
-      {/* Nav groups */}
       <nav className="no-scrollbar -mx-1 mt-6 flex-1 space-y-6 overflow-y-auto px-1">
         {SIDEBAR_ITEMS.filter((g) => !(collapsed && g.hideWhenCollapsed)).map(
           (group) => (
@@ -90,6 +107,7 @@ export default function Sidebar() {
                     <li key={item.route}>
                       <Link
                         href={item.route}
+                        onClick={closeMobileSidebar}
                         title={collapsed ? item.label : undefined}
                         aria-current={active ? "page" : undefined}
                         className={cn(

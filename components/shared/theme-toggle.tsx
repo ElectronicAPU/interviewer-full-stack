@@ -32,12 +32,12 @@ const THEMES: Theme[] = [
   },
 ] as const;
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ className }: { className?: string }) {
   const { setTheme } = useTheme();
 
   return (
     <>
-      <div className="fixed z-50 right-4 top-4">
+      <div className={className}>
         <div className="flex gap-2 bg-sub-card py-1 px-1 rounded-lg">
           {THEMES.map((theme) => (
             <button
