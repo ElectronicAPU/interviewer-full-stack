@@ -6,5 +6,6 @@ import * as resumeController from "../controllers/resume.controller.js";
 const router = Router();
 
 router.post("/add-resume", apiLimiter, requireAuth, resumeController.uploadResume);
+router.get("/list", apiLimiter, requireAuth, resumeController.getResumeList);
 
 export default router;

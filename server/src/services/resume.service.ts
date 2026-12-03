@@ -1,4 +1,6 @@
-import { and, eq } from "drizzle-orm";
+import path from "node:path";
+import { and, desc, eq } from "drizzle-orm";
+import { env } from "../config/env";
 import { db } from "../db";
 import { resumes } from "../db/schema/resume-schema";
 import { ResumeType } from "../types/resume.types";
@@ -30,7 +32,8 @@ export async function uploadResume({
     .where(eq(resumes.resumeId, resumeId))
     .limit(1);
 
-  if (existing) return fail(409, "This file is already used by another resume.");
+  if (existing)
+    return fail(409, "This file is already used by another resume.");
 
   const [newResume] = await db
     .insert(resumes)
@@ -38,4 +41,37 @@ export async function uploadResume({
     .returning();
 
   return success(newResume, 201);
+}
+
+export async function getResumeList(userId: string) {
+  if (!userId) return fail(401, "User not found.");
+
+  const rows = await db
+    .select({
+      id: resumes.id,
+      title: resumes.title,
+      role: resumes.role,
+      createdAt: resumes.createdAt,
+      media: medias,
+    })
+    .from(resumes)
+    .innerJoin(medias, eq(medias.id, resumes.resumeId))
+    .where(eq(resumes.userId, userId))
+    .orderBy(desc(resumes.createdAt));
+
+  const resumeList = rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    role: row.role,
+    createdAt: row.createdAt,
+    file: {
+      id: row.media.id,
+      name: row.media.name,
+      url: `${env.API_URL}/uploads/${path.basename(row.media.key)}`,
+      type: row.media.type,
+      size: row.media.size,
+    },
+  }));
+
+  return success(resumeList, 200);
 }

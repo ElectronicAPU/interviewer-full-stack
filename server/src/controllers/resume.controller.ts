@@ -10,3 +10,10 @@ export async function uploadResume(req: Request, res: Response) {
     await resumeService.uploadResume({userId: res.locals.userId, title, role, resumeId}),
   );
 }
+
+
+export async function getResumeList(req: Request, res: Response) {
+  const userId = res.locals?.userId
+
+  return sendResult(res, await resumeService.getResumeList(userId))
+}
