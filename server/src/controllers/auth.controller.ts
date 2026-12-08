@@ -5,6 +5,11 @@ import { sendResult, success } from "../utils/sendResult";
 import { env } from "../config/env";
 import { authConfig } from "../config/authConfig";
 
+const cookieOptions = {
+  secure: env.NODE_ENV === "production",
+  sameSite: "strict",
+} as const;
+
 export async function register(req: Request, res: Response) {
   const name = readText(req.body?.name);
   const email = readText(req.body?.email).toLowerCase();
@@ -20,12 +25,21 @@ export async function login(req: Request, res: Response) {
   const result = await authService.login({email, password})
   if (!result.ok) return sendResult(res, result)
 
+  const maxAge = authConfig.tokenDays * 24 * 60 * 60 * 1000;
+
   res.cookie("interview_auth_token", result.data.token, {
+    ...cookieOptions,
     httpOnly: true,
-    secure: env.NODE_ENV === "production",
-    sameSite: "strict",
-    maxAge: authConfig.tokenDays * 24 * 60 * 60 * 1000
-  })
+    maxAge,
+  });
+  res.cookie("interview_logged_in", "1", { ...cookieOptions, maxAge });
 
   sendResult(res, success(result.data.user));
+}
+
+export async function logout(req: Request, res: Response) {
+  res.clearCookie("interview_auth_token", { ...cookieOptions, httpOnly: true });
+  res.clearCookie("interview_logged_in", cookieOptions);
+
+  sendResult(res, success(null));
 }

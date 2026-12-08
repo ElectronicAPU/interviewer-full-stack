@@ -1,10 +1,15 @@
 "use client";
+import { useEffect, useRef } from "react";
 import { useAuthStore } from "@/store/auth-store";
-import React, { useEffect } from "react";
 
 export default function AuthInit() {
-  const checkAuth = useAuthStore((state) => state.checkAuth);
-  useEffect(() => checkAuth(), [checkAuth]);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    useAuthStore.getState().checkAuth();
+  }, []);
 
   return null;
 }
