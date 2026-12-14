@@ -13,6 +13,14 @@ export type ResumeEducation = {
   endDate: string;
 };
 
+export type ResumeFile = {
+  id: string;
+  name: string;
+  url: string;
+  type: string;
+  size: number;
+};
+
 export type Resume = {
   id: string;
   title: string;
@@ -23,4 +31,18 @@ export type Resume = {
   route: string;
   experience: ResumeExperience[];
   education: ResumeEducation[];
+};
+
+export type ResumeItem = {
+  id: string;
+  title: string;
+  role: string;
+  createdAt: string;
+  file: ResumeFile;
+};
+
+export type ResumeReq = {
+  title: string;
+  role: string;
+  resumeId: string;
 };

@@ -1,6 +1,7 @@
 import { ThemeProvider } from "next-themes";
 import { QueryProvider } from "./query-provider";
 import AuthInit from "./auth-init";
+import { Toaster } from "react-hot-toast";
 
 export function Provider({ children }: { children: React.ReactNode }) {
   return (
@@ -14,6 +15,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
       >
         <QueryProvider>{children}</QueryProvider>
         <AuthInit />
+         <Toaster />
       </ThemeProvider>
     </>
   );

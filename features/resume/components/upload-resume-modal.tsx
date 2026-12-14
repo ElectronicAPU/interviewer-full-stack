@@ -1,9 +1,15 @@
 "use client";
-import { useEffect, useState } from "react";
-import { CloudUpload, FileText, X } from "lucide-react";
+
+import { useState } from "react";
+import { CloudUpload, FileText } from "lucide-react";
+import { ModalLayout } from "@/components/layouts/modal-layout";
 import SearchSelect from "@/components/shared/search-select";
 import { useUIStore } from "@/store/ui-store";
 import { RESUME_ROLES } from "../data";
+import { useFileUpload, useResumeUpload } from "../api";
+import { ResumeFile } from "../types";
+import { isAxiosError } from "axios";
+import toast from "react-hot-toast";
 
 export default function UploadResumeModal() {
   const modal = useUIStore((state) => state.modal);
@@ -11,18 +17,10 @@ export default function UploadResumeModal() {
 
   const [title, setTitle] = useState("");
   const [role, setRole] = useState("");
-  const [file, setFile] = useState<File | null>(null);
+  const [file, setFile] = useState<ResumeFile | null>(null);
 
-  const open = modal === "upload-resume";
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && closeModal();
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, closeModal]);
-
-  if (!open) return null;
+  const { mutate: addResume, isPending: addPending } = useResumeUpload();
+  const { mutate: uploadResume, isPending: uploadPending } = useFileUpload();
 
   const close = () => {
     setTitle("");
@@ -31,44 +29,54 @@ export default function UploadResumeModal() {
     closeModal();
   };
 
+  const showError = (error: unknown) => {
+    const message = isAxiosError(error) && error.response?.data?.error;
+    toast.error(message || "Something went wrong");
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = e.target.files?.[0];
+    e.target.value = "";
+    if (!selected) return;
+
+    const formData = new FormData();
+    formData.append("medias", selected);
+
+    uploadResume(formData, {
+      onSuccess: ([media]) => {
+        setFile(media);
+        toast.success("File uploaded.")
+      },
+      onError: showError,
+    });
+  };
+
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    close();
+    if (!file) return;
+
+    addResume(
+      { title, role, resumeId: file.id },
+      {
+        onSuccess: () => {
+          toast.success("Resume added");
+          close();
+        },
+        onError: showError,
+      },
+    );
   };
 
   return (
-    <div
-      onClick={close}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+    <ModalLayout
+      open={modal === "upload-resume"}
+      onClose={close}
+      title="Upload resume"
+      description="Grill will ask questions based on this resume."
+      maxWidth="max-w-md"
     >
-      <form
-        onClick={(e) => e.stopPropagation()}
-        onSubmit={handleSubmit}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="upload-resume-title"
-        className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl"
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 id="upload-resume-title" className="text-lg font-semibold">
-              Upload resume
-            </h2>
-            <p className="mt-0.5 text-sm text-muted-foreground">
-              Grill will ask questions based on this resume.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Close"
-            className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-sub-card hover:text-foreground"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
-
-        <div className="mt-6 space-y-5">
+      <form onSubmit={handleSubmit}>
+        <div className="space-y-5">
           <div className="space-y-1.5">
             <label htmlFor="resume-title" className="text-sm font-medium">
               Resume title
@@ -101,19 +109,32 @@ export default function UploadResumeModal() {
                 type="file"
                 accept=".pdf,.doc,.docx"
                 className="hidden"
-                onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                disabled={uploadPending}
+                onChange={handleFileUpload}
               />
-              {file ? (
+              {uploadPending ? (
+                <span className="text-sm text-muted-foreground">
+                  Uploading...
+                </span>
+              ) : file ? (
                 <>
                   <FileText className="size-6" />
-                  <span className="max-w-full truncate text-sm font-medium">{file.name}</span>
-                  <span className="text-xs text-muted-foreground">Click to change</span>
+                  <span className="max-w-full truncate text-sm font-medium">
+                    {file.name}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    Click to change
+                  </span>
                 </>
               ) : (
                 <>
                   <CloudUpload className="size-6 text-muted-foreground" />
-                  <span className="text-sm font-medium">Click to choose a file</span>
-                  <span className="text-xs text-muted-foreground">PDF, DOC or DOCX, up to 10 MB</span>
+                  <span className="text-sm font-medium">
+                    Click to choose a file
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    PDF, DOC or DOCX, up to 10 MB
+                  </span>
                 </>
               )}
             </label>
@@ -122,12 +143,12 @@ export default function UploadResumeModal() {
 
         <button
           type="submit"
-          disabled={!title || !role || !file}
+          disabled={!title || !role || !file || uploadPending || addPending}
           className="mt-6 h-11 w-full rounded-xl bg-foreground text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Submit
+          {addPending ? "Saving..." : "Submit"}
         </button>
       </form>
-    </div>
+    </ModalLayout>
   );
 }
