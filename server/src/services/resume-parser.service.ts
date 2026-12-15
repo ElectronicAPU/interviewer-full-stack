@@ -2,7 +2,7 @@ import { extractText, getDocumentProxy } from "unpdf";
 import { extractRawText } from "mammoth";
 
 export async function readResumeText(buffer: Buffer, type: string) {
-  if (type === "application/json") {
+  if (type === "application/pdf") {
     const pdf = await getDocumentProxy(new Uint8Array(buffer));
     const { text } = await extractText(pdf, { mergePages: true });
     return text;

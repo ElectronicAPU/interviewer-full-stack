@@ -7,5 +7,6 @@ const router = Router();
 
 router.post("/add-resume", apiLimiter, requireAuth, resumeController.uploadResume);
 router.get("/list", apiLimiter, requireAuth, resumeController.getResumeList);
+router.post("/generate-questions", apiLimiter, requireAuth, resumeController.generateResumeQuestions)
 
 export default router;

@@ -19,10 +19,10 @@ export async function getResumeList(req: Request, res: Response) {
 }
 
 export async function generateResumeQuestions(req: Request, res: Response) {
-  const { resumeId, skills } = req.body;
+  const { resumeId } = req.body;
 
   return sendResult(
     res,
-    await resumeService.generateResumeQuestions(res.locals.userId, resumeId, skills),
+    await resumeService.generateResumeQuestions(res.locals.userId, resumeId),
   );
 }

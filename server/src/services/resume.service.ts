@@ -78,9 +78,8 @@ export async function getResumeList(userId: string) {
   return success(resumeList, 200);
 }
 
-export async function generateResumeQuestions( userId: string, resumeId: string, skills: string[]){
+export async function generateResumeQuestions(userId: string, resumeId: string) {
   if (!resumeId) return fail(400, "Please select a resume.");
-  if (!Array.isArray(skills) || !skills.length) return fail(400, "Please add at least one skill.");
 
   const [row] = await db
   .select({role: resumes.role, key: medias.key, type: medias.type})
