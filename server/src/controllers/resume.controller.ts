@@ -17,3 +17,12 @@ export async function getResumeList(req: Request, res: Response) {
 
   return sendResult(res, await resumeService.getResumeList(userId))
 }
+
+export async function generateResumeQuestions(req: Request, res: Response) {
+  const { resumeId, skills } = req.body;
+
+  return sendResult(
+    res,
+    await resumeService.generateResumeQuestions(res.locals.userId, resumeId, skills),
+  );
+}

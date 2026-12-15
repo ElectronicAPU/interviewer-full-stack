@@ -2,10 +2,12 @@ import path from "node:path";
 import { and, desc, eq } from "drizzle-orm";
 import { env } from "../config/env";
 import { db } from "../db";
-import { resumes } from "../db/schema/resume-schema";
+import { resumeQuestions, resumes } from "../db/schema/resume-schema";
 import { ResumeType } from "../types/resume.types";
 import { fail, success } from "../utils/sendResult";
 import { medias } from "../db/schema";
+import * as storageService from "./storage.service"
+import { readResumeText } from "./resume-parser.service";
 
 export async function uploadResume({
   userId,
@@ -74,4 +76,35 @@ export async function getResumeList(userId: string) {
   }));
 
   return success(resumeList, 200);
+}
+
+export async function generateResumeQuestions( userId: string, resumeId: string, skills: string[]){
+  if (!resumeId) return fail(400, "Please select a resume.");
+  if (!Array.isArray(skills) || !skills.length) return fail(400, "Please add at least one skill.");
+
+  const [row] = await db
+  .select({role: resumes.role, key: medias.key, type: medias.type})
+  .from(resumes)
+  .innerJoin(medias, eq(medias.id, resumes.resumeId))
+  .where(and(eq(resumes.id, resumeId), eq(resumes.userId, userId)))
+  .limit(1)
+
+  if(!row) return fail(404, "Resume not found")
+
+  const [existing] = await db
+  .select({id: resumeQuestions.id})
+  .from(resumeQuestions)
+  .where(eq(resumeQuestions.resumeId, resumeId))
+  .limit(1)
+
+  if (existing) return fail(409, "Questions are already generated for this resume.")
+
+  const buffer = await storageService.getFile(row.key)
+  const text = await readResumeText(buffer, row.type)
+
+  // if (!text.trim()) return fail(400, "We couldn't read any text from this resume.");
+
+  console.log("Raw resume text", text);
+  
+  return fail(501, "Question generation is not ready yet.");
 }
